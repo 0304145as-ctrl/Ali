@@ -1,0 +1,54 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    repositories {
+        mavenLocal ()
+        mavenCentral()
+        maven {
+            url 'https://maven.google.com'
+        }
+
+        maven {
+            url 'https://s01.oss.sonatype.org/content/repositories/snapshots/'
+        }
+
+        maven {
+            url 'https://jitpack.io'
+        }
+    }
+
+    dependencies {
+        classpath "com.android.tools.build:gradle:7.3.1"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0"
+        classpath 'io.michaelrocks:paranoid-gradle-plugin:0.3.7'
+
+    }
+}
+
+allprojects {
+    repositories {
+        mavenLocal ()
+        mavenCentral()
+        maven {
+            url 'https://maven.google.com'
+        }
+
+        maven {
+            url 'https://s01.oss.sonatype.org/content/repositories/snapshots/'
+        }
+
+        maven {
+            url 'https://jitpack.io'
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+ext {
+    packageName = "pubgm.loader"
+    ndkVersion = "24.0.8215888"
+    versionCode = 100
+    versionName = "4.0"
+}
